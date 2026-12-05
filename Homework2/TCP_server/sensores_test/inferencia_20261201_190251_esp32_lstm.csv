@@ -1,0 +1,5 @@
+timestamp,t_s,donde,modelo,clase,confianza,inferencia_ms
+2026-12-01T19:02:52.588,1.39,esp32,lstm,caminar,0.739,6.55
+2026-12-01T19:02:53.999,2.8,esp32,lstm,caminar,0.703,3.111
+2026-12-01T19:02:55.393,4.195,esp32,lstm,caminar,0.879,3.831
+2026-12-01T19:02:56.779,5.581,esp32,lstm,caminar,0.924,3.965

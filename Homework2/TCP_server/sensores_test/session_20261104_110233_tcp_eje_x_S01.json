@@ -1,0 +1,25 @@
+{
+  "started": "2026-11-04T11:02:33",
+  "label": "eje_x",
+  "sujeto": "S01",
+  "config": {
+    "range_g": 8,
+    "rate_hz": 1600.0,
+    "transport": "tcp",
+    "mode": "sequential",
+    "stop": "time",
+    "num_samples": null,
+    "duration_s": 10.0
+  },
+  "csv_file": "session_20261104_110233_tcp_eje_x_S01.csv",
+  "stats": {
+    "expected": 11691,
+    "received": 11690,
+    "late": 0,
+    "duplicates": 0,
+    "missing": 1,
+    "lost": 1,
+    "loss_pct": 0.008553588230262595,
+    "result": "completed"
+  }
+}

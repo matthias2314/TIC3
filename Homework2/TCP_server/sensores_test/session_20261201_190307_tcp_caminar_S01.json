@@ -1,0 +1,25 @@
+{
+  "started": "2026-12-01T19:03:07",
+  "label": "caminar",
+  "sujeto": "S01",
+  "config": {
+    "range_g": 8,
+    "rate_hz": 200.0,
+    "transport": "tcp",
+    "mode": "sequential",
+    "stop": "samples",
+    "num_samples": 400,
+    "duration_s": null
+  },
+  "csv_file": "session_20261201_190307_tcp_caminar_S01.csv",
+  "stats": {
+    "expected": 400,
+    "received": 399,
+    "late": 0,
+    "duplicates": 0,
+    "missing": 1,
+    "lost": 1,
+    "loss_pct": 0.25,
+    "result": "completed"
+  }
+}

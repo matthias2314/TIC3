@@ -1,0 +1,372 @@
+Datos cargados desde '../../datos/mis_datos.csv': 175606 muestras
+Ventanas: (847, 400, 3)  (n_ventanas, muestras, ejes)
+Clases: [np.str_('caminar'), np.str_('correr'), np.str_('saltar'), np.str_('trotar')]
+
+Ventanas -> train=592  val=127  test=128
+Transformando ventanas en imágenes GAF...
+Imágenes: (592, 32, 32, 3)  (n, alto, ancho, canales)
+
+Imágenes PNG guardadas: 847 en 'salidas_deep_invariante/imagenes_gaf/'
+Imágenes en NPZ: 'salidas_deep_invariante/imagenes_gaf.npz'
+
+############################################################ 
+# MODELO A: CNN sobre imágenes GAF
+############################################################
+Model: "CNN"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ imagen (InputLayer)             │ (None, 32, 32, 3)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d (Conv2D)                 │ (None, 32, 32, 16)     │           448 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization             │ (None, 32, 32, 16)     │            64 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation (Activation)         │ (None, 32, 32, 16)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d (MaxPooling2D)    │ (None, 16, 16, 16)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_1 (Conv2D)               │ (None, 16, 16, 32)     │         4,640 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_1           │ (None, 16, 16, 32)     │           128 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation_1 (Activation)       │ (None, 16, 16, 32)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_1 (MaxPooling2D)  │ (None, 8, 8, 32)       │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_2 (Conv2D)               │ (None, 8, 8, 64)       │        18,496 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ batch_normalization_2           │ (None, 8, 8, 64)       │           256 │
+│ (BatchNormalization)            │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ activation_2 (Activation)       │ (None, 8, 8, 64)       │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_2 (MaxPooling2D)  │ (None, 4, 4, 64)       │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ global_average_pooling2d        │ (None, 64)             │             0 │
+│ (GlobalAveragePooling2D)        │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ embedding_cnn (Dense)           │ (None, 64)             │         4,160 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 64)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 4)              │           260 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 28,452 (111.14 KB)
+ Trainable params: 28,228 (110.27 KB)
+ Non-trainable params: 224 (896.00 B)
+Epoch 1/30
+19/19 - 2s - 80ms/step - accuracy: 0.5878 - loss: 0.9931 - val_accuracy: 0.3465 - val_loss: 1.6616
+Epoch 2/30
+19/19 - 0s - 9ms/step - accuracy: 0.8581 - loss: 0.4316 - val_accuracy: 0.2913 - val_loss: 2.2152
+Epoch 3/30
+19/19 - 0s - 9ms/step - accuracy: 0.9544 - loss: 0.1951 - val_accuracy: 0.5276 - val_loss: 4.5297
+Epoch 4/30
+19/19 - 0s - 9ms/step - accuracy: 0.9662 - loss: 0.1347 - val_accuracy: 0.8110 - val_loss: 0.7036
+Epoch 5/30
+19/19 - 0s - 9ms/step - accuracy: 0.9814 - loss: 0.0798 - val_accuracy: 0.5827 - val_loss: 1.6398
+Epoch 6/30
+19/19 - 0s - 9ms/step - accuracy: 0.9865 - loss: 0.0535 - val_accuracy: 0.6850 - val_loss: 1.9099
+Epoch 7/30
+19/19 - 0s - 9ms/step - accuracy: 0.9966 - loss: 0.0394 - val_accuracy: 0.9528 - val_loss: 0.2067
+Epoch 8/30
+19/19 - 0s - 10ms/step - accuracy: 0.9949 - loss: 0.0311 - val_accuracy: 0.9291 - val_loss: 0.2003
+Epoch 9/30
+19/19 - 0s - 9ms/step - accuracy: 0.9949 - loss: 0.0337 - val_accuracy: 0.3937 - val_loss: 2.1086
+Epoch 10/30
+19/19 - 0s - 9ms/step - accuracy: 0.9966 - loss: 0.0263 - val_accuracy: 0.6693 - val_loss: 0.6551
+Epoch 11/30
+19/19 - 0s - 9ms/step - accuracy: 1.0000 - loss: 0.0125 - val_accuracy: 0.9764 - val_loss: 0.1174
+Epoch 12/30
+19/19 - 0s - 9ms/step - accuracy: 0.9983 - loss: 0.0116 - val_accuracy: 0.9764 - val_loss: 0.1272
+Epoch 13/30
+19/19 - 0s - 9ms/step - accuracy: 0.9966 - loss: 0.0141 - val_accuracy: 0.4646 - val_loss: 1.1843
+Epoch 14/30
+19/19 - 0s - 9ms/step - accuracy: 1.0000 - loss: 0.0117 - val_accuracy: 0.3937 - val_loss: 4.4015
+Epoch 15/30
+19/19 - 0s - 9ms/step - accuracy: 0.9983 - loss: 0.0087 - val_accuracy: 0.5512 - val_loss: 5.7436
+Epoch 16/30
+19/19 - 0s - 9ms/step - accuracy: 0.9983 - loss: 0.0085 - val_accuracy: 0.7795 - val_loss: 0.7019
+Epoch 17/30
+19/19 - 0s - 9ms/step - accuracy: 1.0000 - loss: 0.0104 - val_accuracy: 0.3858 - val_loss: 6.5188
+Tiempo de entrenamiento: 4.4 s
+
+=== CNN ===  F1 train=0.992  F1 val=0.971  F1 test=0.960  inferencia=0.24 ms/ventana
+              precision    recall  f1-score   support
+
+     caminar       1.00      0.97      0.99        39
+      correr       1.00      0.82      0.90        17
+      saltar       1.00      1.00      1.00        35
+      trotar       0.90      1.00      0.95        37
+
+    accuracy                           0.97       128
+   macro avg       0.98      0.95      0.96       128
+weighted avg       0.97      0.97      0.97       128
+
+############################################################ 
+# MODELO B: LSTM sobre secuencias
+############################################################
+Model: "LSTM"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ secuencia (InputLayer)          │ (None, 400, 3)         │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ lstm (LSTM)                     │ (None, 400, 64)        │        17,408 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ lstm_1 (LSTM)                   │ (None, 32)             │        12,416 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ embedding_lstm (Dense)          │ (None, 32)             │         1,056 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout_1 (Dropout)             │ (None, 32)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 4)              │           132 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 31,012 (121.14 KB)
+ Trainable params: 31,012 (121.14 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/30
+19/19 - 4s - 204ms/step - accuracy: 0.3530 - loss: 1.2552 - val_accuracy: 0.4961 - val_loss: 1.0786
+Epoch 2/30
+19/19 - 2s - 108ms/step - accuracy: 0.5912 - loss: 0.9257 - val_accuracy: 0.7244 - val_loss: 0.7502
+Epoch 3/30
+19/19 - 2s - 108ms/step - accuracy: 0.6875 - loss: 0.6882 - val_accuracy: 0.7874 - val_loss: 0.6029
+Epoch 4/30
+19/19 - 2s - 108ms/step - accuracy: 0.7686 - loss: 0.6712 - val_accuracy: 0.8346 - val_loss: 0.6232
+Epoch 5/30
+19/19 - 2s - 108ms/step - accuracy: 0.8514 - loss: 0.5870 - val_accuracy: 0.7165 - val_loss: 0.6054
+Epoch 6/30
+19/19 - 2s - 108ms/step - accuracy: 0.8243 - loss: 0.5535 - val_accuracy: 0.7953 - val_loss: 0.5252
+Epoch 7/30
+19/19 - 2s - 108ms/step - accuracy: 0.8699 - loss: 0.4462 - val_accuracy: 0.9055 - val_loss: 0.3799
+Epoch 8/30
+19/19 - 2s - 108ms/step - accuracy: 0.9578 - loss: 0.2601 - val_accuracy: 0.9449 - val_loss: 0.1844
+Epoch 9/30
+19/19 - 2s - 108ms/step - accuracy: 0.9662 - loss: 0.1862 - val_accuracy: 0.9685 - val_loss: 0.1933
+Epoch 10/30
+19/19 - 2s - 109ms/step - accuracy: 0.9172 - loss: 0.3478 - val_accuracy: 0.9291 - val_loss: 0.2380
+Epoch 11/30
+19/19 - 2s - 108ms/step - accuracy: 0.9105 - loss: 0.3549 - val_accuracy: 0.8819 - val_loss: 0.3341
+Epoch 12/30
+19/19 - 2s - 109ms/step - accuracy: 0.9476 - loss: 0.1998 - val_accuracy: 0.9764 - val_loss: 0.0952
+Epoch 13/30
+19/19 - 2s - 109ms/step - accuracy: 0.9730 - loss: 0.1578 - val_accuracy: 0.9921 - val_loss: 0.0596
+Epoch 14/30
+19/19 - 2s - 109ms/step - accuracy: 0.9831 - loss: 0.1088 - val_accuracy: 0.9764 - val_loss: 0.1003
+Epoch 15/30
+19/19 - 2s - 109ms/step - accuracy: 0.9780 - loss: 0.1247 - val_accuracy: 0.9843 - val_loss: 0.0795
+Epoch 16/30
+19/19 - 2s - 110ms/step - accuracy: 0.9780 - loss: 0.1160 - val_accuracy: 0.9843 - val_loss: 0.0786
+Epoch 17/30
+19/19 - 2s - 109ms/step - accuracy: 0.9764 - loss: 0.1047 - val_accuracy: 0.9764 - val_loss: 0.1336
+Epoch 18/30
+19/19 - 2s - 110ms/step - accuracy: 0.9696 - loss: 0.1359 - val_accuracy: 0.9606 - val_loss: 0.1246
+Epoch 19/30
+19/19 - 2s - 110ms/step - accuracy: 0.9730 - loss: 0.1197 - val_accuracy: 0.9528 - val_loss: 0.1394
+Tiempo de entrenamiento: 41.1 s
+
+=== LSTM ===  F1 train=0.984  F1 val=0.993  F1 test=0.958  inferencia=0.97 ms/ventana
+              precision    recall  f1-score   support
+
+     caminar       0.93      1.00      0.96        39
+      correr       1.00      0.88      0.94        17
+      saltar       0.97      0.97      0.97        35
+      trotar       0.97      0.95      0.96        37
+
+    accuracy                           0.96       128
+   macro avg       0.97      0.95      0.96       128
+weighted avg       0.96      0.96      0.96       128
+
+############################################################ 
+# MODELO C: Stacking CNN + LSTM (concatenación)
+############################################################
+Model: "Stacking_CNN_LSTM"
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┓
+┃ Layer (type)        ┃ Output Shape      ┃    Param # ┃ Connected to      ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━┩
+│ imagen (InputLayer) │ (None, 32, 32, 3) │          0 │ -                 │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ secuencia           │ (None, 400, 3)    │          0 │ -                 │
+│ (InputLayer)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ extractor_cnn       │ (None, 64)        │     28,192 │ imagen[0][0]      │
+│ (Functional)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ extractor_lstm      │ (None, 32)        │     30,880 │ secuencia[0][0]   │
+│ (Functional)        │                   │            │                   │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ concatenacion       │ (None, 96)        │          0 │ extractor_cnn[0]… │
+│ (Concatenate)       │                   │            │ extractor_lstm[0… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dense_2 (Dense)     │ (None, 64)        │      6,208 │ concatenacion[0]… │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dropout_2 (Dropout) │ (None, 64)        │          0 │ dense_2[0][0]     │
+├─────────────────────┼───────────────────┼────────────┼───────────────────┤
+│ dense_3 (Dense)     │ (None, 4)         │        260 │ dropout_2[0][0]   │
+└─────────────────────┴───────────────────┴────────────┴───────────────────┘
+ Total params: 65,540 (256.02 KB)
+ Trainable params: 6,468 (25.27 KB)
+ Non-trainable params: 59,072 (230.75 KB)
+Epoch 1/30
+19/19 - 2s - 124ms/step - accuracy: 0.6115 - loss: 1.0619 - val_accuracy: 0.9921 - val_loss: 0.1659
+Epoch 2/30
+19/19 - 1s - 47ms/step - accuracy: 0.9865 - loss: 0.1444 - val_accuracy: 0.9921 - val_loss: 0.0464
+Epoch 3/30
+19/19 - 1s - 47ms/step - accuracy: 0.9949 - loss: 0.0585 - val_accuracy: 0.9921 - val_loss: 0.0311
+Epoch 4/30
+19/19 - 1s - 47ms/step - accuracy: 0.9932 - loss: 0.0469 - val_accuracy: 0.9921 - val_loss: 0.0268
+Epoch 5/30
+19/19 - 1s - 47ms/step - accuracy: 0.9949 - loss: 0.0321 - val_accuracy: 0.9921 - val_loss: 0.0246
+Epoch 6/30
+19/19 - 1s - 47ms/step - accuracy: 0.9949 - loss: 0.0329 - val_accuracy: 0.9921 - val_loss: 0.0225
+Epoch 7/30
+19/19 - 1s - 47ms/step - accuracy: 0.9949 - loss: 0.0216 - val_accuracy: 0.9921 - val_loss: 0.0214
+Epoch 8/30
+19/19 - 1s - 47ms/step - accuracy: 0.9949 - loss: 0.0241 - val_accuracy: 0.9921 - val_loss: 0.0235
+Epoch 9/30
+19/19 - 1s - 47ms/step - accuracy: 0.9949 - loss: 0.0218 - val_accuracy: 0.9921 - val_loss: 0.0202
+Epoch 10/30
+19/19 - 1s - 47ms/step - accuracy: 0.9932 - loss: 0.0194 - val_accuracy: 0.9921 - val_loss: 0.0232
+Epoch 11/30
+19/19 - 1s - 47ms/step - accuracy: 0.9983 - loss: 0.0128 - val_accuracy: 0.9921 - val_loss: 0.0260
+Epoch 12/30
+19/19 - 1s - 47ms/step - accuracy: 0.9966 - loss: 0.0127 - val_accuracy: 0.9921 - val_loss: 0.0245
+Epoch 13/30
+19/19 - 1s - 47ms/step - accuracy: 0.9983 - loss: 0.0115 - val_accuracy: 0.9921 - val_loss: 0.0208
+Epoch 14/30
+19/19 - 1s - 47ms/step - accuracy: 0.9966 - loss: 0.0128 - val_accuracy: 0.9921 - val_loss: 0.0204
+Epoch 15/30
+19/19 - 1s - 47ms/step - accuracy: 0.9949 - loss: 0.0128 - val_accuracy: 0.9921 - val_loss: 0.0207
+Tiempo de entrenamiento: 14.9 s
+
+=== Stacking ===  F1 train=0.999  F1 val=0.993  F1 test=0.989  inferencia=1.02 ms/ventana
+              precision    recall  f1-score   support
+
+     caminar       1.00      1.00      1.00        39
+      correr       1.00      0.94      0.97        17
+      saltar       1.00      1.00      1.00        35
+      trotar       0.97      1.00      0.99        37
+
+    accuracy                           0.99       128
+   macro avg       0.99      0.99      0.99       128
+weighted avg       0.99      0.99      0.99       128
+
+
+=== EVALUACIÓN POR SUJETO (4 personas, leave-one-subject-out; entrena las 3 redes por persona) ===
+  Diegosan     (150 ventanas)  F1: CNN=1.000  LSTM=1.000  Stacking=1.000  (62 s)
+  S01          (220 ventanas)  F1: CNN=0.788  LSTM=0.847  Stacking=0.883  (81 s)
+  S02          (342 ventanas)  F1: CNN=0.994  LSTM=0.962  Stacking=0.988  (41 s)
+  Vichovas     (135 ventanas)  F1: CNN=0.983  LSTM=0.914  Stacking=1.000  (69 s)
+
+F1 de cada persona cuando queda fuera del entrenamiento:
+          Diegosan   S01   S02  Vichovas  media
+CNN          1.000 0.788 0.994     0.983  0.941
+LSTM         1.000 0.847 0.962     0.914  0.931
+Stacking     1.000 0.883 0.988     1.000  0.968
+
+=== AL AZAR vs POR SUJETO (F1 macro) ===
+  modelo  F1 al azar (test)  F1 por sujeto (global)  F1 por sujeto (media)
+    LSTM              0.958                   0.906                  0.931
+Stacking              0.989                   0.950                  0.968
+     CNN              0.960                   0.927                  0.941
+
+=== COMPARACIÓN FINAL (ordenado por F1 en validación) ===
+  modelo  accuracy_val  precision_val  recall_val  f1_val  f1_train  f1_test  inferencia_ms_por_ventana  parametros
+    LSTM        0.9921         0.9934      0.9929  0.9930    0.9842   0.9577                     0.9703       31012
+Stacking        0.9921         0.9934      0.9929  0.9930    0.9986   0.9891                     1.0214       65540
+     CNN        0.9764         0.9812      0.9634  0.9710    0.9916   0.9597                     0.2412       28452
+
+Mejor modelo (según validación): LSTM  ->  TEST accuracy=0.961  F1=0.958
+Saved artifact at '/var/folders/1v/v0b19j816djg7ykrcdnyr3hh0000gn/T/tmp1el4pq5l'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 32, 32, 3), dtype=tf.float32, name='imagen')
+Output Type:
+  TensorSpec(shape=(None, 4), dtype=tf.float32, name=None)
+Captures:
+  4755226896: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755228816: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755229584: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755228432: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755229392: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755228624: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755230352: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755231120: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755229008: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755229968: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755230736: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755231504: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755232464: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755233040: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755234960: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755235152: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755234384: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755232848: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755235536: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755235344: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755235728: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755236304: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  TFLite guardado: salidas_deep_invariante/modelo_cnn.tflite (37 KB)
+Saved artifact at '/var/folders/1v/v0b19j816djg7ykrcdnyr3hh0000gn/T/tmp2nq_yyxd'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): TensorSpec(shape=(None, 400, 3), dtype=tf.float32, name='secuencia')
+Output Type:
+  TensorSpec(shape=(None, 4), dtype=tf.float32, name=None)
+Captures:
+  4755241680: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756893776: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756894160: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756895312: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756885136: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756892816: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756893008: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756882640: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756893968: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756893392: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  TFLite guardado: salidas_deep_invariante/modelo_lstm.tflite (59 KB)
+Saved artifact at '/var/folders/1v/v0b19j816djg7ykrcdnyr3hh0000gn/T/tmp7ivw_krt'. The following endpoints are available:
+
+* Endpoint 'serve'
+  args_0 (POSITIONAL_ONLY): List[TensorSpec(shape=(None, 32, 32, 3), dtype=tf.float32, name='imagen'), TensorSpec(shape=(None, 400, 3), dtype=tf.float32, name='secuencia')]
+Output Type:
+  TensorSpec(shape=(None, 4), dtype=tf.float32, name=None)
+Captures:
+  4755226896: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755228816: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755229584: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755228432: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755229392: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755228624: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755230352: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755231120: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755229008: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755229968: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755230736: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755231504: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755232464: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755233040: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755234960: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755235152: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755234384: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755232848: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755235536: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755235344: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4755241680: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756893776: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756894160: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756895312: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756885136: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756892816: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756893008: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4756882640: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4762469200: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4762468816: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4762470736: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  4762469008: TensorSpec(shape=(), dtype=tf.resource, name=None)
+  TFLite guardado: salidas_deep_invariante/modelo_stacking.tflite (108 KB)
+
+Todo guardado en 'salidas_deep_invariante/'
+Ejemplo: predicción='caminar' (confianza 1.00), real='caminar'

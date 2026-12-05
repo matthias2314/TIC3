@@ -1,0 +1,4 @@
+timestamp,t_s,donde,modelo,clase,confianza,inferencia_ms
+2026-12-02T14:45:25.185,2.505,rpi,naive,caminar,1.0,7.131
+2026-12-02T14:45:26.434,3.753,rpi,naive,caminar,1.0,5.384
+2026-12-02T14:45:27.677,4.997,rpi,naive,caminar,1.0,4.882

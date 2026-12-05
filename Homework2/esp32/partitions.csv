@@ -1,0 +1,8 @@
+# Tarea 2: tabla de particiones con espacio para el modelo de inferencia.
+# Name,    Type, SubType, Offset,   Size,     Flags
+nvs,       data, nvs,     0x9000,   0x6000,
+phy_init,  data, phy,     0xf000,   0x1000,
+factory,   app,  factory, 0x10000,  0x200000,
+# El modelo que envía la página (LOAD). 512 KB; el más grande (stacking) usa ~56 KB.
+# El subtipo 0x40 es "propio"; main.c lo busca con ese número y este nombre.
+modelo,    data, 0x40,    0x210000, 0x80000,

@@ -1,0 +1,10 @@
+timestamp,t_s,donde,modelo,clase,confianza,inferencia_ms
+2026-12-01T19:01:05.860,2.539,rpi,random,caminar,1.0,23.495
+2026-12-01T19:01:07.105,3.785,rpi,random,caminar,1.0,19.816
+2026-12-01T19:01:08.456,5.136,rpi,random,caminar,1.0,17.929
+2026-12-01T19:01:09.866,6.546,rpi,random,caminar,1.0,21.231
+2026-12-01T19:01:11.361,8.04,rpi,random,caminar,1.0,23.802
+2026-12-01T19:01:12.741,9.421,rpi,random,caminar,1.0,17.097
+2026-12-01T19:01:14.145,10.825,rpi,random,caminar,1.0,22.244
+2026-12-01T19:01:15.554,12.234,rpi,random,caminar,1.0,19.396
+2026-12-01T19:01:16.975,13.655,rpi,random,caminar,0.9,34.657

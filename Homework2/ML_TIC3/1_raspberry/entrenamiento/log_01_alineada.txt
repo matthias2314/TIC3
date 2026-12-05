@@ -1,0 +1,68 @@
+Datos cargados desde '../../datos/mis_datos.csv': 175606 muestras
+Muestras por clase:
+ label
+caminar    53156
+trotar     50766
+saltar     47566
+correr     24118
+Name: count, dtype: int64 
+
+Ventanas creadas: 847 de 400 muestras (2.0 s cada una) | representación: alineada
+Características por ventana: 35
+
+Ventanas -> train=592  val=127  test=128
+
+Entrenando modelos...
+  Naive Bayes          F1 train=0.991  F1 val=0.964  (0.01 s)
+  Random Forest        F1 train=1.000  F1 val=0.989  (0.08 s)
+  SVM (RBF)            F1 train=1.000  F1 val=0.989  (0.01 s)
+  KNN (k=5)            F1 train=0.989  F1 val=0.989  (0.00 s)
+  Arbol de Decision    F1 train=1.000  F1 val=0.971  (0.01 s)
+
+=== RESUMEN EN VALIDACIÓN (ordenado por F1) ===
+           modelo  accuracy_val  precision_val  recall_val  f1_val  f1_train  t_entrenamiento_s  t_inferencia_ms_por_ventana
+    Random Forest        0.9921         0.9934      0.9853  0.9891    1.0000             0.0823                       0.1082
+        SVM (RBF)        0.9921         0.9934      0.9853  0.9891    1.0000             0.0137                       0.0100
+        KNN (k=5)        0.9921         0.9934      0.9853  0.9891    0.9894             0.0014                       0.4782
+Arbol de Decision        0.9764         0.9725      0.9710  0.9714    1.0000             0.0054                       0.0048
+      Naive Bayes        0.9685         0.9645      0.9646  0.9645    0.9909             0.0112                       0.0052
+
+Mejor modelo (según validación): Random Forest
+Resultado en TEST -> accuracy=0.992  F1=0.993
+
+              precision    recall  f1-score   support
+
+     caminar       1.00      1.00      1.00        39
+      correr       1.00      1.00      1.00        17
+      saltar       0.97      1.00      0.99        35
+      trotar       1.00      0.97      0.99        37
+
+    accuracy                           0.99       128
+   macro avg       0.99      0.99      0.99       128
+weighted avg       0.99      0.99      0.99       128
+
+
+=== EVALUACIÓN POR SUJETO (4 personas, leave-one-subject-out) ===
+  Prueba con Diegosan (150 ventanas), entrenando con el resto...
+  Prueba con S01 (220 ventanas), entrenando con el resto...
+  Prueba con S02 (342 ventanas), entrenando con el resto...
+  Prueba con Vichovas (135 ventanas), entrenando con el resto...
+
+F1 de cada persona cuando queda fuera del entrenamiento:
+                   Diegosan   S01   S02  Vichovas  media
+Naive Bayes           0.983 0.695 0.985     0.848  0.878
+Random Forest         1.000 0.895 0.994     0.967  0.964
+SVM (RBF)             1.000 0.692 0.983     0.857  0.883
+KNN (k=5)             1.000 0.635 0.878     1.000  0.878
+Arbol de Decision     0.855 0.857 0.983     0.949  0.911
+
+=== AL AZAR vs POR SUJETO (F1 macro) ===
+           modelo  F1 al azar (test)  F1 por sujeto (global)  F1 por sujeto (media)
+    Random Forest              0.993                   0.961                  0.964
+        SVM (RBF)              0.993                   0.889                  0.883
+        KNN (k=5)              0.989                   0.867                  0.878
+Arbol de Decision              0.975                   0.910                  0.911
+      Naive Bayes              0.962                   0.884                  0.878
+Modelos y gráficos guardados en 'salidas_clasicos_alineada/'
+
+Ejemplo: la primera ventana se predice como 'caminar' (real: 'caminar')

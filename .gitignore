@@ -1,0 +1,8 @@
+.venv/
+venv/
+__pycache__/
+build/
+managed_components/
+sdkconfig.old
+.DS_Store
+secrets.h
