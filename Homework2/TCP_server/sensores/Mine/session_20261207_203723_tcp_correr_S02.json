@@ -1,0 +1,25 @@
+{
+  "started": "2026-12-07T20:37:23",
+  "label": "correr",
+  "sujeto": "S02",
+  "config": {
+    "range_g": 8,
+    "rate_hz": 200.0,
+    "transport": "tcp",
+    "mode": "sequential",
+    "stop": "time",
+    "num_samples": null,
+    "duration_s": 100.0
+  },
+  "csv_file": "session_20261207_203723_tcp_correr_S02.csv",
+  "stats": {
+    "expected": 20214,
+    "received": 20214,
+    "late": 0,
+    "duplicates": 0,
+    "missing": 0,
+    "lost": 0,
+    "loss_pct": 0.0,
+    "result": "completed"
+  }
+}

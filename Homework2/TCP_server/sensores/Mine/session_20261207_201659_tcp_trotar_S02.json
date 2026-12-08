@@ -1,0 +1,25 @@
+{
+  "started": "2026-12-07T20:16:59",
+  "label": "trotar",
+  "sujeto": "S02",
+  "config": {
+    "range_g": 8,
+    "rate_hz": 200.0,
+    "transport": "tcp",
+    "mode": "sequential",
+    "stop": "time",
+    "num_samples": null,
+    "duration_s": 200.0
+  },
+  "csv_file": "session_20261207_201659_tcp_trotar_S02.csv",
+  "stats": {
+    "expected": 40426,
+    "received": 40426,
+    "late": 0,
+    "duplicates": 0,
+    "missing": 0,
+    "lost": 0,
+    "loss_pct": 0.0,
+    "result": "completed"
+  }
+}
