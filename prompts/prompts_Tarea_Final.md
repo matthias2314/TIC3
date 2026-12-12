@@ -8,22 +8,22 @@
 
 ## Stage 1: Project setup and first data (November)
 
-**P1** *(approx.)*
+**P1**
 > This chat is for Homework 2. Homework 1 is in this folder […]; Homework 2 is related to it, but the idea is not to use those classifiers. Can you see everything? Do you have any questions?
 
 *Result:* Claude read both homeworks and the folder structure; no code yet (the instructions were not available yet).
 
-**P2** *(approx.)*
+**P2**
 > Should I create the virtual environment in Homework2 or in Clasificadores? Should I use python3 or python3.12? I have Python 3.14.7.
 
 *Result:* one `.venv` in `Homework2/`, with a Python version supported by TensorFlow.
 
-**P3** *(approx.)*
+**P3**
 > I put our recordings in `sensores`. Convert them to the format of `datos_acelerometro.csv`, using the three CSV files with more than 400,000 rows. Overwrite it. The movement is along one axis. Keep 1600 Hz and convert the values to g.
 
 *Result:* first conversion of our recordings into the kit's CSV format (m/s² → g).
 
-**P4** *(approx.)*
+**P4**
 > How do I run script 1? What is `salidas_clasicos`? Do scripts 2 and 3 need changes for the sampling frequency?
 
 *Result:* instructions to run script 01; `FS` had to be adapted in the scripts.
@@ -32,22 +32,22 @@
 
 ## Stage 2: Dataset script and labels in the GUI (November 4–11)
 
-**P5** *(approx.)*
+**P5**
 > I want to make progress before class. Let's use a `preparar_dataset.py` script. Do I have to write `etiquetas.csv` by hand? Could the axis be detected automatically? I prefer the option of choosing the label in the GUI: please make the server and GUI changes.
 
 *Result:* **Claude wrote `preparar_dataset.py`** (reads every session in `TCP_server/sensores/`, takes label and subject from each session's JSON) and added **activity and subject fields to the recording GUI**, saved in each session's metadata. Tested with `esp_test.py`.
 
-**P6** *(approx.)*
+**P6**
 > What are S01 and S02? How do I test it with `esp_test`? Please review my `preparar_dataset.py`. We have only 4 states: caminar, correr, saltar and trotar.
 
 *Result:* review of the script; classes fixed to the 4 activities.
 
-**P7** *(approx.)*
+**P7**
 > The professor's ML_TIC3 kit arrived. Can we use 1600 Hz with it? […] Do the downsampling. Did you change the CSV?
 
 *Result:* downsampling added to `preparar_dataset.py` (average of blocks of samples, to reduce aliasing).
 
-**P8** *(approx.)*
+**P8**
 > Where is the activity selector?
 
 *Result:* explanation of where the label and subject are chosen in the GUI.
@@ -56,32 +56,32 @@
 
 ## Stage 3: Adapting the training scripts (November 18–25)
 
-**P9** *(approx.)*
+**P9**
 > Here are the instructions for Homework 2 [docx]. What is the difference between the random evaluation and the evaluation by subject?
 
 *Result:* Claude read the requirements (RF1–RF12); plan to add the by-subject evaluation.
 
-**P10** *(approx.)*
+**P10**
 > Everyone used 200 Hz and ±8 g. Option A is adapting the scripts, right?
 
 *Result:* decision: **200 Hz and ±8 g** everywhere (window of 400 samples = 2 s, step 200 = 1 s).
 
-**P11** *(approx.)*
+**P11**
 > I reviewed the folders, our real data and Diego's data. The sensor was mounted differently by each person. Maybe you can calculate the rotation; it doesn't have to be perfect. Can we implement both options?
 
 *Result:* **Claude wrote `orientacion.py`** with three representations selected by the `REPRESENTACION` variable: `cruda`, `alineada` (Rodrigues rotation of gravity to +x) and `invariante` (vertical, horizontal and norm).
 
-**P12** *(approx.)*
+**P12**
 > Let's start, then: adapt the training scripts and add the two options. I'll leave the script that adapts the CSV for later.
 
 *Result:* scripts 01, 02 and 03 adapted to 200 Hz and to the orientation option; windows built per session; output folders named `salidas_*_{REPRESENTACION}`.
 
-**P13** *(approx.)*
+**P13**
 > Yeah, add it. (the evaluation by subject)
 
 *Result:* **leave-one-subject-out evaluation added to scripts 01 and 02** (`evaluar_por_sujeto()`, scaler fitted inside each fold, the saved models are not touched).
 
-**P14** *(approx.)*
+**P14**
 > Yes, modify `preparar_dataset.py` to use our parameters. I'm not doing the "quieto" class. We'll continue later.
 
 *Result:* `preparar_dataset.py` reads both formats (server sessions and simple CSVs), downsamples to 200 Hz, trims 2 s at the start and end of each session, keeps only the 4 classes and writes `ML_TIC3/datos/mis_datos.csv`.
@@ -90,17 +90,17 @@
 
 ## Stage 4: Training runs and choice of representation (December 1)
 
-**P15** *(approx.)*
+**P15**
 > Which folders can I delete (Clasificadores?)? Convert all the data: where should it go? How do I run step 2?
 
 *Result:* folder cleanup; all sessions converted into `mis_datos.csv`.
 
-**P16** *(approx.)*
+**P16**
 > I ran the scripts [logs]. Is everything okay? I got a TensorFlow retracing warning [log]. What's the command for `invariante`?
 
 *Result:* results checked; the warning was harmless; commands `REPRESENTACION=alineada|invariante python3 0X_….py`.
 
-**P17** *(approx.)*
+**P17**
 > Should we remove the "quieto" sample? Is the data fixed now? Will the files be overwritten?
 
 *Result:* *quieto* removed (it made the CNN fail with `invariante`: F1 0.52 → 0.94 without it). **`invariante` chosen** (mean F1 by subject 0.932 vs. 0.919 for `alineada`).
@@ -109,27 +109,27 @@
 
 ## Stage 5: Inference GUI and server (December 1)
 
-**P18** *(approx.)*
+**P18**
 > Everything is correct, so I want to start with the GUI. You write the code after we discuss the design; I'll test it tomorrow. Inference should run continuously.
 
 *Result:* design discussion: an Inference tab, RPi/ESP32 choice, model selector, Load model, active-model box, prediction panel.
 
-**P19** *(approx.)*
+**P19**
 > [design answers] Show the signal as an option; save the predictions to CSV; a 50 % confidence threshold; these colors […]. Can you make a mockup image?
 
 *Result:* mockup image of the inference GUI; design approved.
 
-**P20** *(approx.)*
+**P20**
 > So we would send everything related to inference on the control channel, and the data on the data channel? Okay, let's do it like that. We'll use the professor's recommendation with the flash as well.
 
 *Result:* protocol extended with **INFER, LOAD/LOAD_ACK and PRED** on the control channel (`protocol.py`, `data_channel.py`, `acquisition.py`); **Claude wrote `inferencia.py`** (model engine, inference worker thread, prediction log) and the Inference tab of the GUI (`index.html`, `style.css`, `app.js`); `esp_test.py` extended to simulate the ESP32 (replay of real data, fake predictions).
 
-**P21** *(approx.)*
+**P21**
 > Does `esp_test` actually do something? Loading a model keeps saying "Loading…". I got this error [screenshot: `KeyError: 'clases'`].
 
 *Result:* bug fixed: the old preprocessing JSON had no class list and the exception stopped the acquisition thread. Fallback for the classes, errors reported to the page, `"clases"` added to script 01's JSON.
 
-**P22** *(approx.)*
+**P22**
 > So the solution is just to retrain everything? Is there a command to do everything at once? And if I want to add more data, or "quieto"?
 
 *Result:* one-line retraining commands; steps to add data or classes.
@@ -138,7 +138,7 @@
 
 ## Stage 6: RPi deployment and ESP32 inference (December 2)
 
-**P23** *(approx.)*
+**P23**
 > The next step is trying inference, right? Should I run the server on the RPi? What does step 2 do? What is "freeze"? [pip freeze output] What's the install command for the RPi?
 
 *Result:* deployment instructions (rsync, venv with the same library versions as the Mac, run `web_server.py` without `--test`).
@@ -146,7 +146,7 @@
 **P24**
 > Could you add the step 2 part? The code to be able to use the ESP32 inference. Feel free to ask me something before starting.
 
-**P25** *(approx.)*
+**P25**
 > 1. It's next week, but I'd like to finish everything now. 2. Between (a) and (b), which one is the best option, from an accuracy point of view? 3. Yes. 4. `invariante`: let's use it.
 
 **P26**
